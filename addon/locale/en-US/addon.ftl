@@ -1,10 +1,10 @@
-startup-begin = Addon is loading
-startup-finish = Addon is ready
-menuitem-label = Addon Template: Helper Examples
-menupopup-label = Addon Template: Menupopup
-menuitem-submenulabel = Addon Template
-menuitem-filemenulabel = Addon Template: File Menuitem
-prefs-title = Template
+startup-begin = Note Export plugin is loading
+startup-finish = Note Export plugin is ready
+menuitem-label = Note Export: Export Vocabulary
+menupopup-label = Note Export
+menuitem-submenulabel = Note Export
+menuitem-filemenulabel = Note Export: Export to File
+prefs-title = Note Export
 prefs-table-title = Title
 prefs-table-detail = Detail
 tabpanel-lib-tab-label = Lib Tab

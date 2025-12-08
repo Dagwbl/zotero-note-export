@@ -1,10 +1,10 @@
-startup-begin = 插件加载中
-startup-finish = 插件已就绪
-menuitem-label = 插件模板: 帮助工具样例
-menupopup-label = 插件模板: 弹出菜单
-menuitem-submenulabel = 插件模板：子菜单
-menuitem-filemenulabel = 插件模板: 文件菜单
-prefs-title = 插件模板
+startup-begin = 笔记导出插件正在加载
+startup-finish = 笔记导出插件已就绪
+menuitem-label = 笔记导出: 导出词汇
+menupopup-label = 笔记导出
+menuitem-submenulabel = 笔记导出
+menuitem-filemenulabel = 笔记导出: 导出到文件
+prefs-title = 笔记导出
 prefs-table-title = 标题
 prefs-table-detail = 详情
 tabpanel-lib-tab-label = 库标签
