@@ -1,33 +1,217 @@
 <linkset>
   <html:link rel="localization" href="__addonRef__-preferences.ftl" />
 </linkset>
-<groupbox
+<vbox
   onload="Zotero.__addonInstance__.hooks.onPrefsEvent('load', { window });"
 >
   <label><html:h2 data-l10n-id="pref-title"></html:h2></label>
-  <checkbox
-    id="zotero-prefpane-__addonRef__-enable"
-    preference="enable"
-    data-l10n-id="pref-enable"
-  />
-  <hbox>
+  
+  <!-- General Settings -->
+  <groupbox>
+    <label><html:h3 data-l10n-id="pref-general-title"></html:h3></label>
+    <checkbox
+      id="zotero-prefpane-__addonRef__-enable"
+      preference="enable"
+      data-l10n-id="pref-enable"
+    />
+  </groupbox>
+
+  <!-- Note Filter Settings -->
+  <groupbox>
+    <label><html:h3 data-l10n-id="pref-filter-title"></html:h3></label>
+    
+    <hbox align="center">
+      <html:label
+        for="zotero-prefpane-__addonRef__-note-format"
+        data-l10n-id="pref-note-format"
+      ></html:label>
+      <menulist
+        id="zotero-prefpane-__addonRef__-note-format"
+        preference="noteFormatFilter"
+      >
+        <menupopup>
+          <menuitem label="All" value="all" data-l10n-id="pref-format-all" />
+          <menuitem label="Markdown" value="markdown" data-l10n-id="pref-format-markdown" />
+          <menuitem label="HTML" value="html" data-l10n-id="pref-format-html" />
+          <menuitem label="Plain Text" value="plaintext" data-l10n-id="pref-format-plaintext" />
+        </menupopup>
+      </menulist>
+    </hbox>
+
+    <hbox align="center">
+      <html:label
+        for="zotero-prefpane-__addonRef__-highlight-color"
+        data-l10n-id="pref-highlight-color"
+      ></html:label>
+      <menulist
+        id="zotero-prefpane-__addonRef__-highlight-color"
+        preference="highlightColors"
+      >
+        <menupopup>
+          <menuitem label="All Colors" value="all" data-l10n-id="pref-color-all" />
+          <menuitem label="Yellow" value="yellow" data-l10n-id="pref-color-yellow" />
+          <menuitem label="Green" value="green" data-l10n-id="pref-color-green" />
+          <menuitem label="Blue" value="blue" data-l10n-id="pref-color-blue" />
+          <menuitem label="Red" value="red" data-l10n-id="pref-color-red" />
+          <menuitem label="Purple" value="purple" data-l10n-id="pref-color-purple" />
+        </menupopup>
+      </menulist>
+    </hbox>
+
+    <hbox align="center">
+      <html:label
+        for="zotero-prefpane-__addonRef__-min-length"
+        data-l10n-id="pref-min-length"
+      ></html:label>
+      <html:input
+        type="number"
+        id="zotero-prefpane-__addonRef__-min-length"
+        preference="minWordLength"
+        min="1"
+        max="100"
+        style="width: 60px;"
+      ></html:input>
+    </hbox>
+
+    <hbox align="center">
+      <html:label
+        for="zotero-prefpane-__addonRef__-max-length"
+        data-l10n-id="pref-max-length"
+      ></html:label>
+      <html:input
+        type="number"
+        id="zotero-prefpane-__addonRef__-max-length"
+        preference="maxWordLength"
+        min="1"
+        max="100"
+        style="width: 60px;"
+      ></html:input>
+    </hbox>
+
+    <hbox align="center">
+      <html:label
+        for="zotero-prefpane-__addonRef__-scope"
+        data-l10n-id="pref-scope"
+      ></html:label>
+      <menulist
+        id="zotero-prefpane-__addonRef__-scope"
+        preference="exportScope"
+      >
+        <menupopup>
+          <menuitem label="Selected Items" value="selected" data-l10n-id="pref-scope-selected" />
+          <menuitem label="Current Collection" value="collection" data-l10n-id="pref-scope-collection" />
+          <menuitem label="Entire Library" value="library" data-l10n-id="pref-scope-library" />
+        </menupopup>
+      </menulist>
+    </hbox>
+  </groupbox>
+
+  <!-- Anki Settings -->
+  <groupbox>
+    <label><html:h3 data-l10n-id="pref-anki-title"></html:h3></label>
+    
+    <checkbox
+      id="zotero-prefpane-__addonRef__-anki-enabled"
+      preference="ankiEnabled"
+      data-l10n-id="pref-anki-enabled"
+    />
+
+    <hbox align="center">
+      <html:label
+        for="zotero-prefpane-__addonRef__-anki-url"
+        data-l10n-id="pref-anki-url"
+      ></html:label>
+      <html:input
+        type="text"
+        id="zotero-prefpane-__addonRef__-anki-url"
+        preference="ankiApiUrl"
+        style="flex: 1;"
+      ></html:input>
+    </hbox>
+
+    <hbox align="center">
+      <html:label
+        for="zotero-prefpane-__addonRef__-anki-deck"
+        data-l10n-id="pref-anki-deck"
+      ></html:label>
+      <html:input
+        type="text"
+        id="zotero-prefpane-__addonRef__-anki-deck"
+        preference="ankiDeck"
+        style="flex: 1;"
+      ></html:input>
+    </hbox>
+
+    <hbox align="center">
+      <html:label
+        for="zotero-prefpane-__addonRef__-anki-note-type"
+        data-l10n-id="pref-anki-note-type"
+      ></html:label>
+      <html:input
+        type="text"
+        id="zotero-prefpane-__addonRef__-anki-note-type"
+        preference="ankiNoteType"
+        style="flex: 1;"
+      ></html:input>
+    </hbox>
+  </groupbox>
+
+  <!-- Eudic Settings -->
+  <groupbox>
+    <label><html:h3 data-l10n-id="pref-eudic-title"></html:h3></label>
+    
+    <checkbox
+      id="zotero-prefpane-__addonRef__-eudic-enabled"
+      preference="eudicEnabled"
+      data-l10n-id="pref-eudic-enabled"
+    />
+
+    <hbox align="center">
+      <html:label
+        for="zotero-prefpane-__addonRef__-eudic-url"
+        data-l10n-id="pref-eudic-url"
+      ></html:label>
+      <html:input
+        type="text"
+        id="zotero-prefpane-__addonRef__-eudic-url"
+        preference="eudicApiUrl"
+        style="flex: 1;"
+      ></html:input>
+    </hbox>
+
+    <hbox align="center">
+      <html:label
+        for="zotero-prefpane-__addonRef__-eudic-notebook"
+        data-l10n-id="pref-eudic-notebook"
+      ></html:label>
+      <html:input
+        type="text"
+        id="zotero-prefpane-__addonRef__-eudic-notebook"
+        preference="eudicNotebook"
+        style="flex: 1;"
+      ></html:input>
+    </hbox>
+  </groupbox>
+
+  <!-- Export Preview -->
+  <groupbox>
+    <label><html:h3 data-l10n-id="pref-export-title"></html:h3></label>
+    <hbox>
+      <button
+        id="zotero-prefpane-__addonRef__-test-export"
+        data-l10n-id="pref-test-export"
+      />
+      <button
+        id="zotero-prefpane-__addonRef__-export-now"
+        data-l10n-id="pref-export-now"
+      />
+    </hbox>
+  </groupbox>
+
+  <vbox>
     <html:label
-      for="zotero-prefpane-__addonRef__-input"
-      data-l10n-id="pref-input"
+      data-l10n-id="pref-help"
+      data-l10n-args='{"time": "__buildTime__","name": "__addonName__","version":"__buildVersion__"}'
     ></html:label>
-    <html:input
-      type="text"
-      id="zotero-prefpane-__addonRef__-input"
-      preference="input"
-    ></html:input>
-  </hbox>
-  <hbox class="virtualized-table-container" flex="1" height="300px">
-    <html:div id="__addonRef__-table-container" />
-  </hbox>
-</groupbox>
-<vbox>
-  <html:label
-    data-l10n-id="pref-help"
-    data-l10n-args='{"time": "__buildTime__","name": "__addonName__","version":"__buildVersion__"}'
-  ></html:label>
+  </vbox>
 </vbox>
